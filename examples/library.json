@@ -1,0 +1,203 @@
+{
+  "id": "LibraryRush",
+  "title": "还书车为什么越理越满",
+  "sources": [
+    "原创演示，使用虚构的图书馆还书速度与上架速度。"
+  ],
+  "fps": 24,
+  "data": {
+    "start": 4,
+    "incoming": 6,
+    "slow": 4,
+    "fast": 8,
+    "minutes": 3,
+    "net": [
+      "-",
+      "incoming",
+      "slow"
+    ],
+    "peak": [
+      "+",
+      "start",
+      [
+        "*",
+        "minutes",
+        "net"
+      ]
+    ],
+    "relief": [
+      "-",
+      "fast",
+      "incoming"
+    ],
+    "end": [
+      "-",
+      "peak",
+      [
+        "*",
+        "minutes",
+        "relief"
+      ]
+    ],
+    "span": [
+      "/",
+      "minutes",
+      3
+    ],
+    "duration": [
+      "*",
+      "minutes",
+      2
+    ],
+    "reduction": [
+      "*",
+      [
+        "/",
+        [
+          "-",
+          "peak",
+          "end"
+        ],
+        "peak"
+      ],
+      100
+    ]
+  },
+  "shots": [
+    {
+      "type": "host",
+      "seconds": 3,
+      "title": "还书车怎么越理越满？",
+      "kicker": "闭馆前的 {duration} 分钟",
+      "icon": "book",
+      "caption": "起初，车上只有 {start} 本书。"
+    },
+    {
+      "type": "flow",
+      "icon": "book",
+      "title": "一分钟，书都去了哪儿？",
+      "seconds": 4,
+      "from": "incoming",
+      "to": "slow",
+      "unit": "本",
+      "labels": [
+        "送来",
+        "上架",
+        "车上新增"
+      ],
+      "caption": "每分钟送来 {from} 本，上架 {to} 本，车上多 {rest} 本。",
+      "sfx": [
+        {
+          "at": 1.8,
+          "id": "impactWood_light_000",
+          "db": -12
+        },
+        {
+          "at": "hit",
+          "id": "impactWood_light_002",
+          "db": -12
+        }
+      ]
+    },
+    {
+      "type": "count",
+      "seconds": 4,
+      "title": "{minutes} 分钟，积压从 {from} 本变成 {to} 本",
+      "from": "start",
+      "to": "peak",
+      "icon": "book",
+      "unit": "本",
+      "caption": "每分钟多 {net} 本，{minutes} 分钟就多了 {delta} 本。",
+      "sfx": [
+        {
+          "at": "hit",
+          "id": "impactWood_medium_001",
+          "db": -11
+        }
+      ]
+    },
+    {
+      "type": "trend",
+      "seconds": 5,
+      "title": "加人上架，积压开始回落",
+      "unit": "本",
+      "labels": [
+        "开始",
+        "·",
+        "·",
+        "{minutes} 分",
+        "·",
+        "·",
+        "{duration} 分"
+      ],
+      "values": [
+        "start",
+        [
+          "+",
+          "start",
+          [
+            "*",
+            "net",
+            "span"
+          ]
+        ],
+        [
+          "-",
+          "peak",
+          [
+            "*",
+            "net",
+            "span"
+          ]
+        ],
+        "peak",
+        [
+          "-",
+          "peak",
+          [
+            "*",
+            "relief",
+            "span"
+          ]
+        ],
+        [
+          "+",
+          "end",
+          [
+            "*",
+            "relief",
+            "span"
+          ]
+        ],
+        "end"
+      ],
+      "caption": "改成每分钟上架 {fast} 本，积压就每分钟减少 {relief} 本。",
+      "sync": "climax",
+      "sfx": [
+        {
+          "at": "hit",
+          "id": "impactWood_heavy_001",
+          "db": -10
+        }
+      ],
+      "focus": 3,
+      "badge": "上架提速"
+    },
+    {
+      "type": "compare",
+      "seconds": 4,
+      "title": "{minutes} 分钟后，积压只剩 {to} 本",
+      "from": "peak",
+      "to": "end",
+      "unit": "本",
+      "caption": "和最高的 {peak} 本相比，积压减少了 {reduction}%。",
+      "sfx": [
+        {
+          "at": "hit",
+          "id": "impactBell_heavy_000",
+          "db": -17
+        }
+      ]
+    }
+  ]
+}

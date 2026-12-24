@@ -1,0 +1,59 @@
+{
+  "id": "WarehousePercent",
+  "title": "仓库里的包裹少了百分之几？",
+  "sources": [
+    "原创仓库数量变化示例，发货期间无进货，数字为虚构。"
+  ],
+  "data": {
+    "before": 12,
+    "after": 9,
+    "shipped": [
+      "-",
+      "before",
+      "after"
+    ],
+    "reduction": [
+      "*",
+      [
+        "/",
+        "shipped",
+        "before"
+      ],
+      100
+    ]
+  },
+  "fps": 24,
+  "shots": [
+    {
+      "type": "count",
+      "icon": "box",
+      "seconds": 4,
+      "title": "仓库里的包裹少了百分之几？",
+      "from": "before",
+      "to": "after",
+      "unit": "箱",
+      "caption": "原有 {from} 箱，发走 {shipped} 箱，还剩 {to} 箱。"
+    },
+    {
+      "type": "chain",
+      "seconds": 4,
+      "title": "这 {shipped} 箱占原来多少？",
+      "steps": [
+        "发走 {shipped} 箱",
+        "原有 {before} 箱",
+        "{shipped} ÷ {before}"
+      ],
+      "caption": "算减少的比例，要用发走的箱数除以原来的箱数。"
+    },
+    {
+      "type": "compare",
+      "seconds": 4,
+      "title": "{shipped} ÷ {before} = {reduction}%",
+      "from": "before",
+      "to": "after",
+      "unit": "箱",
+      "caption": "包裹少了 {reduction}%，分母是最初的 {before} 箱。",
+      "sync": "climax"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "explainer-kit",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  },
+  "scripts": {
+    "test": "node --test test.cjs tests/cli.test.cjs tests/fonts.test.cjs tests/assets.test.cjs",
+    "doctor": "node kit.cjs doctor",
+    "preview": "node kit.cjs preview examples/library.json",
+    "demo": "node kit.cjs render examples/library.json",
+    "install-skill": "node scripts/install-skill.cjs"
+  },
+  "license": "MIT",
+  "description": "Render data-driven 2D explainers, captions and sound cues from JSON storyboards."
+}
