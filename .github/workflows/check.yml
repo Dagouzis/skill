@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
+      fail-fast: false
       matrix:
         node: [20, 24]
     steps:
@@ -22,7 +23,11 @@ jobs:
       - name: Install video tools and Chinese fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-cjk
+          sudo apt-get install -y ffmpeg fontconfig fonts-noto-cjk
+          # A TTC collection can appear under a different family in the canvas backend.
+          font="$(fc-match -f '%{file}' 'Noto Sans CJK SC:lang=zh-cn')"
+          test -s "$font"
+          echo "EXPLAINER_FONT=$font" >> "$GITHUB_ENV"
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run doctor
       - run: npm test
