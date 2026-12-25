@@ -1,0 +1,86 @@
+{
+  "id": "OneMoreCoin",
+  "title": "多出来的一文",
+  "fps": 30,
+  "sources": [
+    "虚构的槐花站除夕小剧场。车票每张两文，爷爷自愿在窗口留下一文，供下一位车钱不足的乘客使用。票价、地名和情节均为虚构。"
+  ],
+  "shots": [
+    {
+      "scene": "street",
+      "place": "虚构小剧场 · 槐花站",
+      "sign": "每张两文",
+      "item": "ticket",
+      "from": 1,
+      "count": 2,
+      "seconds": 2,
+      "caption": "爷爷买了两张车票。",
+      "hit": 0.37,
+      "sfx": "wood"
+    },
+    {
+      "scene": "table",
+      "place": "除夕 · 售票窗",
+      "sign": "应收四文",
+      "item": "coin",
+      "from": 4,
+      "count": 5,
+      "cameo": true,
+      "seconds": 2.7,
+      "caption": "明明四文，怎么给了五文？",
+      "hit": 0.34,
+      "sfx": "tap"
+    },
+    {
+      "scene": "street",
+      "place": "槐花站 · 售票窗",
+      "sign": "代存车钱",
+      "item": "coin",
+      "from": 5,
+      "count": 1,
+      "seconds": 2.6,
+      "caption": "爷爷把多的一文留在窗口。",
+      "hit": 0.38,
+      "sfx": "tap"
+    },
+    {
+      "scene": "table",
+      "place": "槐花站 · 末班车",
+      "sign": "每张两文",
+      "item": "coin",
+      "from": 0,
+      "count": 1,
+      "seconds": 2.8,
+      "caption": "一个孩子掏遍了兜，只有一文。",
+      "hit": 0.44,
+      "transition": "wipe",
+      "sfx": "wood"
+    },
+    {
+      "scene": "table",
+      "place": "槐花站 · 末班车",
+      "sign": "每张两文",
+      "item": "coin",
+      "from": 1,
+      "count": 2,
+      "seconds": 2.5,
+      "caption": "加上爷爷那枚，刚好。",
+      "hit": 0.47,
+      "sync": "climax",
+      "sfx": "tap"
+    },
+    {
+      "scene": "street",
+      "place": "槐花站",
+      "sign": "末班车",
+      "item": "ticket",
+      "from": 0,
+      "count": 1,
+      "seconds": 3.5,
+      "caption": "这下，能回家吃年夜饭了。",
+      "hit": 0.32,
+      "transition": "light",
+      "sfx": "bell"
+    }
+  ]
+}

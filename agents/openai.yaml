@@ -1,4 +1,4 @@
 interface:
   display_name: "代码科普动画"
-  short_description: "将解说文案和数据做成原创二维动画，支持分镜、字幕、音效与成片验收"
-  default_prompt: "用 $code-explainer-video 把这段知识讲解做成一支原创二维动画，先核对数字并检查关键帧。"
+  short_description: "创作复古二维科普短片，支持经济悬疑、物件叙事、音乐卡点和成片验收"
+  default_prompt: "用 $code-explainer-video 把这个选题做成一集复古二维动画，以物件设置悬念，结尾回扣开场。"

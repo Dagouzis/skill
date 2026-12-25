@@ -15,6 +15,10 @@ runs/
 *.mp3
 *.flac
 *.aac
+*.opus
+*.m4v
+*.aif
+*.aiff
 *.m4a
 *.ogg
 !assets/audio_ir/sfx/kenney_impact/impactBell_heavy_000.ogg

@@ -1,26 +1,26 @@
 ---
 name: code-explainer-video
-description: 用 ExplainerKit 把讲稿或数据制作成原创二维解说动画，适合物件比喻、因果分镜、数字联动、字幕、音效和可选配乐卡点。Use for storyboard-driven 2D explainer videos, animated comparisons and captioned data stories.
+description: 制作原创二维科普、经济历史悬疑和数据解说动画，支持《一盅两件》式复古插画、子鼠钱庄式物件叙事、导演稿、分镜、音画卡点与成片。Use for illustrated shorts or data-driven explainer videos, not general knowledge Q&A.
+metadata:
+  version: "2.0.0"
 ---
 
-# ExplainerKit
+# 代码科普动画 · V2
 
-根据用户要求交付文案、分镜、关键帧、试片或成片。命令中的 `KIT` 表示本文件所在目录的绝对路径。以用户的项目目录作为工作目录，使用 `node "<KIT>/kit.cjs" …` 调用。实际执行时替换占位路径，路径中有空格要加引号。新分镜写在工作目录的 episodes 下。传入 `--out` 可指定输出目录，默认使用工作目录下的 output。
+用户指定的题材、风格、时长和交付深度优先。只要文案时停在导演稿，只要关键帧时输出预览。明确要做成一集时，完成选题核实、分镜、试片、修正、渲染和验收。
 
-## 从问题到镜头
+以下 KIT 指本文件所在目录，执行命令时换成绝对路径。默认在作品目录写入 episodes 和 output。用 --out 可改输出目录。环境与安装见[中文说明](README.md)或 [English guide](README_EN.md)。
 
-1. 明确观众会问的问题和结尾要回答的因果关系。核对单位、统计周期、分母、来源，区分虚构演示和真实数据。选一个能直观看出变化的动作，给结论留出阅读时间。
-2. 先看[分镜格式](FORMAT.md)。可用 `new episode01` 建副本，也可直接编写 JSON。参照[图书馆](examples/library.json)处理分流、峰值与转折，参照[仓库](examples/warehouse.json)处理比例和因果。把数字写进 data，由公式生成图表和字幕。切换题材时检查标题、单位、图标与结论。
-3. 按需要选 host 开场、flow 分流、count 增减、chain 串联因果、trend 展示趋势、compare 做对照。特殊角色表演需要另做设计。复杂任务可按授权并行核对数据、分镜和实际成片，指定一人集中渲染与验收。
+## 选路线
 
-## 预览和验收
+- 只给选题、要求同系列或复古短片时，默认延续《一盅两件》的制作方式。先读[导演与审片指南](references/production.md)。用一个有趣的生活动作开场，让物件引出经济或历史悬念，结尾同一个动作得到新的含义。轻松、短句、低信息密度，默认不加旁白或对白。黑猫掌柜只作可选的一次短客串。
+- 复古片用 series.cjs，读[场景和时间轴](references/series.md)。现有街市、桌面、码头、行船和双城路线。先看空箱示例，再按新题材换道具与动作。缺少对应场景时，在作品的工作副本中扩展绘图模块。不要给旧故事改个标题就交付。
+- 折线、比例、分流、公式推演或需要讲解录音时用 kit.cjs。支持 host、flow、count、chain、trend、compare，参考工具根目录的 FORMAT.md、examples/library.json 和 examples/warehouse.json。用 data 统一驱动物件、数字与字幕。可选 --voice、--bgm、--hit、--no-sfx。
 
-- `check episodes/episode01.json` 做数据和画布校验。需要诊断工具链时用 `doctor`。故障处理见[安装说明](README.md)或 [English guide](README_EN.md)。不带外部音频的 check 和 preview 可独立于 FFmpeg 执行。
-- 用 `preview episodes/episode01.json` 打开打印目录中的分镜代表帧，检查遮挡、字体、入格数量、结论和节奏。可用 draft 生成 540p 试片。指定交付成片时用 render 输出 1080p 的 MP4 和同版 SRT。
-- 对照 timeline.json 和 qa.json 复核帧数、时长与音轨。打开实际成片抽查切镜、高潮和结尾，检查字幕、音量与阅读时长。交付成片、分镜和限制。避免把本机绝对路径或私人音轨加入共享仓库。
+## 制作
 
-## 节奏和声音
-
-- 默认无配乐。静音需求使用 `--no-sfx` 且不传其他音轨。可选音效见[素材清单](assets/manifest.json)。旁白用 `--voice`，按录音安排镜头长度和句间停顿，关键词对时可用 lock。
-- 用户提供或授权的本地曲目可用 `--bgm`。保持 preview 和 render 的音频选项一致。标出一个 sync 为 climax 的镜头，trend 用 focus 指定转折点，音效用 at 为 hit 跟随动作。对照 analysis.json 与 timeline.json，确认候选高潮在目标镜内。需要时用 `--hit` 指定成片绝对秒数或调整分镜和选曲起点。没有可靠重音时保留原落点。
-- 分析只调整镜内动作和关联音效。故事时长、台词及字幕不会自动重排。只使用有权限的素材。
+1. 先核对历史事实、统计口径与来源，标明虚构推演。写出开场问题、转折、回答和回扣。每镜写清动作、字幕、时长、落拍。二审删掉观众没有时间消化的信息。
+2. 在用户授权协作的复杂任务中，安排独立的资料核验、画面设计、音乐分析或审片。先划分文件与接口。主代理负责统一风格、集中渲染、检查实际交付物。
+3. 复古片从工作目录运行 `node "<KIT>/series.cjs" new episode01` 建立分镜。写入本集内容后，依次运行 `check`、`preview`、按需 `draft` 和 `render`，每次传同一份分镜路径与选曲。检查剧情能否在静音下读懂，关键帧、物件数量、人物反应、音画接点和片尾都要看。
+4. 音乐只用用户提供或授权的可剪辑本地文件。--bgm 可选取音频或视频的第一条音轨。歌名及外部视频链接可用于核对署名，不能替代本地音源。不要沿用上次的歌曲、私人路径或固定节拍。根据本次录音决定落点和是否需要交叉淡化，保留用户指定的原唱。
+5. 交付可直接播放的成片、可编辑分镜或工程和对应字幕。用实际文件核对音视频时长、帧数和音量，说明仍未验证之处。

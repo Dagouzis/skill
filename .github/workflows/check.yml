@@ -37,3 +37,4 @@ jobs:
         run: |
           npm run install-skill -- --dest "$RUNNER_TEMP/skills"
           node "$RUNNER_TEMP/skills/code-explainer-video/kit.cjs" check examples/library.json
+          node "$RUNNER_TEMP/skills/code-explainer-video/series.cjs" check "$RUNNER_TEMP/skills/code-explainer-video/examples/boxes.json"

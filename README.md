@@ -1,8 +1,31 @@
-# ExplainerKit
+# ExplainerKit 2.0
 
-**用一份 JSON 分镜生成二维解说动画。** 把数字写一次，让道具、折线、字幕和结论一起变化。
+**用 JSON 分镜做一集会动的故事。** 复古插画短片让物件承担动作，数据解说让同一组数字驱动道具、图表和字幕。
 
-[English](README_EN.md) · [分镜格式](FORMAT.md) · [Codex Skill](SKILL.md) · [素材来源](THIRD_PARTY.md)
+[English](README_EN.md) · [Codex Skill](SKILL.md) · [导演与审片](references/production.md) · [复古场景](references/series.md) · [数据分镜](FORMAT.md) · [素材来源](THIRD_PARTY.md)
+
+![空箱故事的四帧画面，吊钩抓空、猫掌柜开箱、装船和天亮出航](docs/boxes.jpg)
+
+《箱子去哪了？》里，三个箱子去了西港，回来的货只够装一只。为什么还要把空箱子运回去？这支 34 秒的虚构示例用 10 个镜头讲完一个小问题。[打开可编辑分镜](examples/boxes.json)。
+
+## 复古故事短片
+
+安装 Node.js 20+、中文字体和 npm 依赖。以下命令从仓库根目录运行。预览无外部配乐的分镜不需要 FFmpeg。导出视频需 FFmpeg 和 ffprobe。
+
+```sh
+npm ci --ignore-scripts
+npm run series
+node series.cjs draft examples/boxes.json
+node series.cjs render examples/boxes.json
+```
+
+查看终端打印的 runs 目录。预览会生成分镜表、每镜重音附近的画面和字幕。正式输出为 1080p、30 fps、1020 帧，内含七处 CC0 音效。可用 --no-sfx 关闭音效。默认不带配乐、旁白或对白。
+
+要开始下一集，运行 `node series.cjs new myStory`，编辑 `episodes/myStory.json`，再用 check、preview、draft、render 引用它。传入 `--bgm "本地文件路径"` 可以跟随授权音视频的节拍。可显式设置变速锚点与交叉淡化，字幕、动作与音效共用时间轴。参见[字段与示例](references/series.md)。复古片和数据解说各有自己的分镜格式，原有 kit.cjs 命令继续可用。
+
+想换成陆地上的小故事，可以试试[《多出来的一文》](examples/coin.json)。车票两文一张，爷爷买两张为什么给了五文？这个 16.1 秒的虚构小剧场只用街市和桌面，换用车票、铜钱与售票窗口讲故事。
+
+## 数据解说示例
 
 ![图书馆示例的四个实际镜头，展示猫掌柜提问、图书分流、库存折线和结果对照](docs/preview.jpg)
 
@@ -65,9 +88,11 @@ npm run install-skill
 
 在新会话中可尝试以下请求。
 
+> 用 $code-explainer-video 做一集复古二维短片《箱子去哪了？》。先用空箱示例看构图，再把故事换成一封寄往对街的信，保留物件叙事和片尾回扣。
+
 > 用 $code-explainer-video 做一集 30 秒的二维动画，解释为什么多开一个窗口后队伍开始变短。用虚构数字标明每分钟的到达和服务人数。先交付可编辑分镜与关键帧，不加配乐。
 
-## 声音与节奏
+## 数据解说的声音与节奏
 
 - 默认无配乐。`--no-sfx` 可略过分镜音效。完全静音时也不传旁白和配乐。
 - 用 `--voice "voice.wav"` 接本地录音。录音不能长于画面。先按停顿划分镜头，工具不会自动转写和对口型。
@@ -84,7 +109,7 @@ npm run install-skill
 | 找不到生成物 | 相对路径按命令的工作目录解析。查看终端打印的本次 runs 目录和 qa.json |
 | 字幕过密 | 缩短字幕或拆成两个镜头，再预览检查 |
 
-`npm test` 检查公式、时序、字幕、素材、字体和命令行。设置环境变量 `EXPLAINER_SMOKE=1` 后再运行会实际编码两次短片并验证旧版未被覆盖。当前在 Windows 做过本地验收，仓库包含 [Linux 测试工作流](.github/workflows/check.yml)。其他系统的字体与字形可能不同。
+`npm test` 检查公式、时序、字幕、素材、字体和命令行。设置环境变量 `EXPLAINER_SMOKE=1` 后再运行会实际编码短片、核验音频剪辑与版本保留。当前在 Windows 做过本地验收，仓库包含 [Linux 测试工作流](.github/workflows/check.yml)。其他系统的字体与字形可能不同。
 
 ## 分发
 

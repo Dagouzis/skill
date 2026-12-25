@@ -1,0 +1,132 @@
+{
+  "id": "EmptyBoxes",
+  "title": "箱子去哪了？",
+  "fps": 30,
+  "sources": [
+    "虚构双港模型。三只箱子在两港间周转，不计运价、仓储或其他货源。"
+  ],
+  "shots": [
+    {
+      "scene": "dock",
+      "mode": "missing",
+      "place": "东港 · 清晨",
+      "caption": "货齐了，船到了。吊了个空？",
+      "seconds": 3.1,
+      "count": 0,
+      "hit": 0.6,
+      "sfx": "tap"
+    },
+    {
+      "scene": "table",
+      "place": "东港 · 昨天",
+      "caption": "昨天，这儿明明有三只箱子。",
+      "sign": "东港装箱单",
+      "seconds": 3.15,
+      "item": "box",
+      "from": 0,
+      "count": 3,
+      "hit": 0.62,
+      "transition": "wipe",
+      "sfx": "wood"
+    },
+    {
+      "scene": "sail",
+      "place": "东港 → 西港",
+      "caption": "三箱货，全去了西港。",
+      "seconds": 3.2,
+      "count": 3,
+      "hit": 0.48
+    },
+    {
+      "scene": "street",
+      "place": "西港 · 货栈",
+      "caption": "可回程的货，只够装一箱。",
+      "sign": "西港货栈",
+      "seconds": 3.5,
+      "item": "box",
+      "from": 3,
+      "count": 3,
+      "empty": 2,
+      "cameo": true,
+      "hit": 0.55,
+      "sfx": "tap"
+    },
+    {
+      "scene": "route",
+      "place": "只运有货的箱子",
+      "caption": "只送回一只，东港就少两只。",
+      "labels": [
+        "东港",
+        "西港"
+      ],
+      "reverse": true,
+      "seconds": 3.25,
+      "count": 1,
+      "hit": 0.69,
+      "sfx": "wood"
+    },
+    {
+      "scene": "table",
+      "place": "西港 · 待运",
+      "caption": "剩下这两只，等装满再走？",
+      "sign": "等货中",
+      "seconds": 2.7,
+      "item": "box",
+      "count": 2,
+      "empty": 2,
+      "hit": 0.43
+    },
+    {
+      "scene": "dock",
+      "mode": "load",
+      "place": "换个办法",
+      "caption": "干脆让空箱子也搭船。",
+      "seconds": 3.35,
+      "count": 3,
+      "empty": 2,
+      "hit": 0.62,
+      "sync": "climax",
+      "sfx": "bell",
+      "transition": "light"
+    },
+    {
+      "scene": "route",
+      "place": "西港 → 东港",
+      "caption": "一只装货，两只空着。正好三只。",
+      "labels": [
+        "东港",
+        "西港"
+      ],
+      "reverse": true,
+      "seconds": 3.55,
+      "count": 3,
+      "empty": 2,
+      "hit": 0.68,
+      "sfx": "tap"
+    },
+    {
+      "scene": "street",
+      "place": "东港 · 次日",
+      "caption": "这回，新货有地方装了。",
+      "sign": "东港货栈",
+      "seconds": 3.15,
+      "item": "box",
+      "from": 0,
+      "count": 3,
+      "hit": 0.55,
+      "sfx": "wood",
+      "transition": "wipe"
+    },
+    {
+      "scene": "sail",
+      "place": "东港",
+      "caption": "空箱带回来的，是下一趟生意。",
+      "seconds": 5.05,
+      "count": 3,
+      "dawn": true,
+      "hit": 0.65,
+      "sync": "lock",
+      "transition": "light"
+    }
+  ]
+}

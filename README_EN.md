@@ -1,4 +1,28 @@
-# ExplainerKit
+# ExplainerKit 2.0
+
+[中文](README.md) · [Codex skill](SKILL.md) · [Illustrated scenes](references/series.md) · [Data format](FORMAT.md)
+
+![Scenes from the empty container story](docs/boxes.jpg)
+
+## Illustrated shorts
+
+Why send empty containers back? This fictional example follows three boxes between two ports. The 34-second film includes a crane, a sailing ship, a shop cat, a two-stop route and a tabletop close-up. All scenes are drawn locally. A Node.js 20+ installation, npm and a Chinese font are sufficient for the storyboard preview. Install FFmpeg and ffprobe for video.
+
+```sh
+npm ci --ignore-scripts
+npm run series
+node series.cjs draft examples/boxes.json
+node series.cjs render examples/boxes.json
+```
+
+Use `node series.cjs new myStory` for an editable copy. Replace the story, sources, art choices and timing, then pass your JSON file to check, preview, draft and render. Set --out to keep runs in a specific folder. The preview includes a contact sheet, individual action frames, captions and timing data. The demo has seven CC0 sound cues. Use --no-sfx for silence.
+
+With an authorized local audio or video file, add `--bgm "local-file.mp4"` to each command. The first audio stream drives the analysis. Shots use beat, climax or lock. To edit the entire timeline, set anchors to increasing pairs of original drawing seconds and final film seconds. Captions, effects and poses follow the new timing. For a two-part music edit from one recording, audio.join supports at, from and overlap in seconds. The source must cover both ranges. Review the cut by ear.
+
+See [One More Coin](examples/coin.json) for a second fictional story using tickets, coins and a station window. It runs 16.1 seconds.
+
+## Data-driven explainers
+
 
 **Turn a JSON storyboard into a 2D explainer video.** Change one input and the props, charts, captions and result update together. Run the renderer locally or use the bundled Codex skill to plan the story.
 
@@ -77,6 +101,6 @@ In a new Codex session, try this request.
 - Rerun `npm ci --ignore-scripts` after switching platforms. Keep optional dependencies enabled so npm installs the appropriate native canvas binary.
 - Set EXPLAINER_FONT to the full path of a local Chinese font file if automatic selection fails. Font metrics vary by system.
 - Set FFMPEG_PATH and FFPROBE_PATH to the respective executable files if they are outside PATH. Check the printed run directory and qa.json for export results.
-- Run `npm test` to check formulas, cues, captions, fonts, assets and CLI behavior. Set EXPLAINER_SMOKE to 1 for a real two-export test. The local release check ran on Windows. A [Linux workflow](.github/workflows/check.yml) is included.
+- Run `npm test` to check formulas, cues, captions, fonts, assets and CLI behavior. Set EXPLAINER_SMOKE to 1 for actual encoding and audio checks. The local release check ran on Windows. A [Linux workflow](.github/workflows/check.yml) is included.
 
 Original code, docs and examples use the [MIT license](LICENSE). The five bundled effects use [CC0](THIRD_PARTY.md). Fonts, music, FFmpeg and private media are outside the distribution. Check reports for local paths before sharing.

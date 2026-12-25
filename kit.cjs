@@ -9,6 +9,7 @@ const assets = path.join(__dirname, 'assets')
 const ff = process.env.FFMPEG_PATH || 'ffmpeg'
 const probe = process.env.FFPROBE_PATH || 'ffprobe'
 const help = `ExplainerKit v${require('./package.json').version}
+  node series.cjs --help  (illustrated shorts)
   node kit.cjs doctor
   node kit.cjs new ID
   node kit.cjs check|preview|draft|render FILE.json [options]
@@ -385,7 +386,8 @@ async function main() {
   fs.writeFileSync(path.join(run, 'qa.json'), JSON.stringify({ finalFile, result }, null, 2))
   console.log('验收通过 ' + finalFile)
 }
-main().catch((e) => {
+module.exports = { ff, probe, loadCanvas, encode, checkVideo, publish, assets }
+if (require.main === module) main().catch((e) => {
   console.error(e.message)
   process.exitCode = 1
 })
